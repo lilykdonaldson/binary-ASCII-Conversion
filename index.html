@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decimal to Binary Byte Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Decimal ↔ Binary</p>
+        <h1>Build a Byte</h1>
+        <p class="intro">
+          Enter a target decimal number, then click the binary places to turn bits on or off.
+          Your selected bits add together to make the decimal value shown below.
+        </p>
+      </div>
+
+      <form class="target-card" id="targetForm">
+        <label for="targetNumber">Target Decimal Number</label>
+        <div class="target-row">
+          <input
+            id="targetNumber"
+            type="number"
+            min="0"
+            max="255"
+            placeholder="65"
+            inputmode="numeric"
+          />
+          <button type="submit">Set</button>
+        </div>
+        <p class="hint">Use any whole number from 0–255, or click an ASCII letter below.</p>
+      </form>
+    </section>
+
+    <section class="status-grid" aria-live="polite">
+      <div class="status-card">
+        <span class="status-label">What's Left?</span>
+        <strong id="remainingValue">0</strong>
+      </div>
+
+      <div class="status-card dark">
+        <span class="status-label">Decimal Number</span>
+        <strong id="decimalValue">0</strong>
+      </div>
+
+      <div class="status-card">
+        <span class="status-label">Binary Number</span>
+        <strong id="binaryValue">00000000</strong>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="byte-header">
+        <div>
+          <h2>Click bits to build the number</h2>
+          <p>Each column is a power of two. A 1 means “use this value.” A 0 means “skip it.”</p>
+        </div>
+        <div class="button-row">
+          <button class="secondary" id="resetBits" type="button">Reset bits</button>
+          <button class="secondary" id="randomLetter" type="button">Random capital letter</button>
+        </div>
+      </div>
+
+      <div class="byte" id="byte" aria-label="Eight-bit binary byte selector"></div>
+
+      <div class="message" id="message" role="status">
+        Enter a target number to begin.
+      </div>
+    </section>
+
+    <section class="ascii-section">
+      <div>
+        <h2>Capital Letter ASCII Decimal Numbers</h2>
+        <p>Click any letter to use its ASCII decimal number as the target.</p>
+      </div>
+
+      <div class="ascii-grid" id="asciiGrid" aria-label="ASCII numbers for capital letters"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
