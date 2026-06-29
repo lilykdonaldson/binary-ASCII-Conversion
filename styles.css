@@ -213,7 +213,6 @@ h2 {
   grid-template-columns: repeat(8, minmax(90px, 1fr));
   border-top: 4px solid var(--line);
   border-left: 4px solid var(--line);
-  overflow-x: auto;
 }
 
 .bit {
@@ -363,18 +362,50 @@ h2 {
   }
 
   .byte {
-    grid-template-columns: repeat(8, minmax(92px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .bit {
+    min-width: 0;
   }
 }
 
 @media (max-width: 620px) {
   .page {
-    width: min(100% - 20px, 1180px);
+    width: min(100% - 16px, 1180px);
     padding-top: 18px;
+    padding-bottom: 32px;
+  }
+
+  .hero {
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow {
+    font-size: 0.82rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 14vw, 3.2rem);
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  .target-card label {
+    padding: 14px 16px;
+    font-size: 1.25rem;
   }
 
   .target-row {
     flex-direction: column;
+    padding: 16px;
+  }
+
+  .target-row input {
+    font-size: 1.2rem;
   }
 
   .target-row button {
@@ -391,6 +422,63 @@ h2 {
 
   .workspace,
   .ascii-section {
-    padding: 16px;
+    margin-top: 18px;
+    padding: 14px;
+  }
+
+  .byte-header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .button-row,
+  .secondary {
+    width: 100%;
+  }
+
+  .byte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top-width: 3px;
+    border-left-width: 3px;
+  }
+
+  .bit {
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+  }
+
+  .exponent {
+    padding: 4px 6px;
+    border-bottom-width: 3px;
+    font-size: 1rem;
+  }
+
+  .place-value {
+    padding: 8px 6px;
+    border-bottom-width: 3px;
+    font-size: 1.65rem;
+  }
+
+  .bit-button {
+    min-height: 104px;
+    padding: 10px 6px 8px;
+  }
+
+  .bit-number {
+    font-size: 3.1rem;
+  }
+
+  .message {
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  .ascii-grid {
+    grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+    gap: 8px;
+  }
+
+  .ascii-card {
+    padding: 8px 6px;
   }
 }
